@@ -6,7 +6,7 @@ from uuid import uuid4
 
 from .shared_errors import SceneError
 from .stage_04_ir import generate_ir, portable_ir
-from .stage_01_lexer import HanokLexError, Lexer, token_text
+from .stage_01_lexer import CorruptTextError, HanokLexError, Lexer, token_text
 from .stage_02_parser import HanokSyntaxError, Parser, nodes, tree_text
 from .shared_project import ASSETS, class_files
 from .stage_03_sema import analyze
@@ -57,9 +57,11 @@ def compile_phases(source, stop="ir", emit=None, *, assets=ASSETS, cwd=None, on_
         if on_section is not None:
             on_section(phase, filename, section_text)
 
-    def reject(code, message, status=2):
+    def reject(code, message, status=2, *, invalid_text=False):
         result.status = status
         result.diagnostic = f"{source_file}:{line}:{column}: error[{code}]: {' '.join(str(message).split())}"
+        if invalid_text:
+            result.diagnostic += "\n" + INVALID_SOURCE_TEXT
         return result
 
     if stop not in ("lex", "parse", "sema", "ir"):
@@ -76,24 +78,21 @@ def compile_phases(source, stop="ir", emit=None, *, assets=ASSETS, cwd=None, on_
         if emit is not None and any(emit.resolve() == path.resolve() for path in source_files):
             return reject("CLI001", "output file is the same as the input file")
 
-        # Check every layer before printing tokens from a partially readable scene.
-        sources = []
+        # Lex layers in source order so later corrupt text cannot mask an earlier error.
+        token_streams = []
         for source_file in source_files:
             try:
-                source_text = source_file.read_text(encoding="utf-8-sig", errors="replace")
+                source_text = source_file.read_text(encoding="utf-8-sig")
             except OSError as error:
                 return reject("SRC001", error.strerror)
-            if not source_text.strip() or "\ufffd" in source_text or "\x00" in source_text:
-                return Compilation(status=2, diagnostic=INVALID_SOURCE_TEXT)
-            sources.append((source_file, source_text))
-
-        # LEX: source files -> token streams
-        token_streams = []
-        for source_file, source_text in sources:
+            except UnicodeDecodeError as error:
+                prefix = error.object[:error.start].decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+                line, column = prefix.count("\n") + 1, len(prefix.rpartition("\n")[2]) + 1
+                return reject("SRC001", error, invalid_text=True)
             tokens = Lexer(source_text).tokenize()
             if len(tokens) == 1:
                 line, column = tokens[0].line, tokens[0].column
-                return reject("LEX002", "input contains no tokens")
+                return reject("LEX002", "input contains no tokens", invalid_text=not source_text.strip())
             record("lex", source_file.name, token_text(tokens))
             token_streams.append((source_file, tokens))
         if stop == "lex":
@@ -129,7 +128,7 @@ def compile_phases(source, stop="ir", emit=None, *, assets=ASSETS, cwd=None, on_
         return reject(error.code, error)
     except HanokLexError as error:
         line, column = error.line, error.column
-        return reject("LEX001", error.message)
+        return reject("LEX001", error.message, invalid_text=isinstance(error, CorruptTextError))
     except HanokSyntaxError as error:
         line, column = error.token.line, error.token.column
         return reject("PAR001", error.message)

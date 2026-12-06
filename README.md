@@ -50,7 +50,7 @@ Use **Git Bash** in the repository root. In **PowerShell**, replace `./run.sh` w
 ./run.sh --phase lex hanok_usd/examples/08_stone_override_pavilion/roof.usd
 # Medium — find NUMBER with the spelling "1.45"
 ./run.sh --phase lex hanok_usd/examples/02_hip_cottage/door_window.usd
-# Error — corrupted pillar height; prints "this is not valid."
+# Error — LEX001 at framework.usd:9:28, followed by "this is not valid."
 ./run.sh --phase lex hanok_usd/examples/09_invalid_character
 ```
 
@@ -93,9 +93,9 @@ To save the residence scene, append `--emit output/residence.usda` to its IR com
 <summary><strong>Single-file checks</strong></summary>
 
 ```bash
-# Empty layer → this is not valid. (exit 2)
+# Empty layer → LEX002, then "this is not valid." (exit 2)
 ./run.sh --phase ir hanok_usd/examples/12_empty_layer/foundation.usd
-# Corrupted text → this is not valid. (exit 2)
+# Corrupted text → LEX001, then "this is not valid." (exit 2)
 ./run.sh --phase ir hanok_usd/examples/09_invalid_character/framework.usd
 ```
 

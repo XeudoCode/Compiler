@@ -1,0 +1,168 @@
+#usda 1.0
+(
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    defaultPrim = "Pavilion"
+)
+def Xform "Pavilion"
+{
+    custom token compiler:layout = "foundation"
+    def Scope "Foundations"
+    {
+        def Xform "F1" (
+            references = @../../../hanok_usd/assets/foundation_granite.usda@</Root>
+        )
+        {
+            float3 position = (-2, 0, 2)
+            string material = "weathered_granite"
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-2.0, 0.0, 2.012995, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F2" (
+            references = @../../../hanok_usd/assets/foundation_granite.usda@</Root>
+        )
+        {
+            float3 position = (2, 0, 2)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (2.0, 0.0, 2.012995, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F3" (
+            references = @../../../hanok_usd/assets/foundation_granite.usda@</Root>
+        )
+        {
+            float3 position = (2, 0, -2)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (2.0, 0.0, -1.987005, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F4" (
+            references = @../../../hanok_usd/assets/foundation_granite.usda@</Root>
+        )
+        {
+            float3 position = (-2, 0, -2)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-2.0, 0.0, -1.987005, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Frameworks"
+    {
+        def Xform "P1" (
+            references = @../../../hanok_usd/assets/frame_pine.usda@</Root>
+        )
+        {
+            string base_foundation = "F1"
+            float height = 2.6
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-2.0, 0.25, 2.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P2" (
+            references = @../../../hanok_usd/assets/frame_pine.usda@</Root>
+        )
+        {
+            string base_foundation = "F2"
+            float height = 2.6
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (2.0, 0.25, 2.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P3" (
+            references = @../../../hanok_usd/assets/frame_pine.usda@</Root>
+        )
+        {
+            string base_foundation = "F3"
+            float height = 2.6
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (2.0, 0.25, -2.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P4" (
+            references = @../../../hanok_usd/assets/frame_pine.usda@</Root>
+        )
+        {
+            string base_foundation = "F4"
+            float height = 2.6
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-2.0, 0.25, -2.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Floors"
+    {
+        def Xform "Floor_Deck" (
+            references = @../../../hanok_usd/assets/floor_wood_plank.usda@</Root>
+        )
+        {
+            string[] connect_pillars = ["P1", "P2", "P3", "P4"]
+            float elevation = 0.04
+            matrix4d xformOp:transform = ((4.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 4.0, 0), (0.0, 0.29, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Walls"
+    {
+    }
+    def Scope "Roof"
+    {
+        def Xform "MainRoof" (
+            references = @../../../hanok_usd/assets/roof_gable.usda@</Root>
+        )
+        {
+            custom float compiler:eave = 0.5
+            matrix4d xformOp:transform = ((1.149425287356322, 0, 0.0, 0), (0, 1.3320971471807497, 0, 0), (-0.0, 0, 1.3320971471807495, 0), (0.0, 2.91, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Rooms"
+    {
+    }
+    def Scope "Timberwork"
+    {
+        def Mesh "Beam_P1_P2"
+        {
+            point3f[] points = [(-2.11, 2.74, 1.89), (2.11, 2.74, 1.89), (2.11, 2.96, 1.89), (-2.11, 2.96, 1.89), (-2.11, 2.74, 2.11), (2.11, 2.74, 2.11), (2.11, 2.96, 2.11), (-2.11, 2.96, 2.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P1_P4"
+        {
+            point3f[] points = [(-2.11, 2.74, -2.11), (-1.89, 2.74, -2.11), (-1.89, 2.96, -2.11), (-2.11, 2.96, -2.11), (-2.11, 2.74, 2.11), (-1.89, 2.74, 2.11), (-1.89, 2.96, 2.11), (-2.11, 2.96, 2.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P2_P3"
+        {
+            point3f[] points = [(1.89, 2.74, -2.11), (2.11, 2.74, -2.11), (2.11, 2.96, -2.11), (1.89, 2.96, -2.11), (1.89, 2.74, 2.11), (2.11, 2.74, 2.11), (2.11, 2.96, 2.11), (1.89, 2.96, 2.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P3_P4"
+        {
+            point3f[] points = [(-2.11, 2.74, -2.11), (2.11, 2.74, -2.11), (2.11, 2.96, -2.11), (-2.11, 2.96, -2.11), (-2.11, 2.74, -1.89), (2.11, 2.74, -1.89), (2.11, 2.96, -1.89), (-2.11, 2.96, -1.89)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+    }
+    def Scope "Stonework"
+    {
+        def Mesh "Plinth"
+        {
+            point3f[] points = [(-2.59, -0.34, -2.59), (2.59, -0.34, -2.59), (2.59, 0.0, -2.59), (-2.59, 0.0, -2.59), (-2.59, -0.34, 2.59), (2.59, -0.34, 2.59), (2.59, 0.0, 2.59), (-2.59, 0.0, 2.59)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.3, 0.28, 0.25)]
+        }
+        def Mesh "Capstone"
+        {
+            point3f[] points = [(-2.62, -0.05, -2.62), (2.62, -0.05, -2.62), (2.62, 0.0, -2.62), (-2.62, 0.0, -2.62), (-2.62, -0.05, 2.62), (2.62, -0.05, 2.62), (2.62, 0.0, 2.62), (-2.62, 0.0, 2.62)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.46, 0.43, 0.39)]
+        }
+    }
+}

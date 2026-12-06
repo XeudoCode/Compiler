@@ -2,7 +2,7 @@
 
 Open a notebook and choose **Restart Kernel and Run All Cells**. Each notebook compiles nine USD layers once. The phase cells show the tokens, parse trees, semantic result and merged scene from that run.
 
-[Working scenes](#working-scenes) · [Semantic errors](#semantic-errors) · [Pavilion errors](#pavilion-errors) · [Terminal commands](../../README.md#ready-to-run-phase-tests)
+[Compilation results](../../docs/compiler-results/README.md) · [Working scenes](#working-scenes) · [Semantic errors](#semantic-errors) · [Pavilion errors](#pavilion-errors) · [Terminal commands](../../README.md#ready-to-run-phase-tests)
 
 ## Working scenes
 
@@ -40,9 +40,9 @@ Each notebook changes one layer of [case 08](08_stone_override_pavilion/compile.
 
 | Notebook | First failing phase | What to inspect and restore |
 | --- | --- | --- |
-| [09 · Garbage input](09_invalid_character/compile.ipynb) | **Input check** · `this is not valid.` | The pillar height contains three replacement characters (`���`). Restore `2.6`. [framework.usd:9:28](09_invalid_character/framework.usd#L9) |
+| [09 · Garbage input](09_invalid_character/compile.ipynb) | **Lexer** · `LEX001`, then `this is not valid.` | The pillar height contains three replacement characters (`���`). Restore `2.6`. [framework.usd:9:28](09_invalid_character/framework.usd#L9) |
 | [10 · Missing equals sign](10_missing_equals/compile.ipynb) | **Parser** · `PAR001` | The number is a valid token. The parser expects `=` before it. Restore `float height = 2.6`. [framework.usd:9:26](10_missing_equals/framework.usd#L9) |
 | [11 · Negative eave](11_negative_eave/compile.ipynb) | **IR** · `IR001` | Semantic analysis prints `OK Pavilion`. Roof placement rejects `-0.5` m. Restore `0.5`. [roof.usd:8:42](11_negative_eave/roof.usd#L8) |
-| [12 · Empty layer](12_empty_layer/compile.ipynb) | **Input check** · `this is not valid.` | The foundation file is zero bytes. Restore the [foundation from case 08](08_stone_override_pavilion/foundation.usd). [Empty input](12_empty_layer/foundation.usd) |
+| [12 · Empty layer](12_empty_layer/compile.ipynb) | **Lexer** · `LEX002`, then `this is not valid.` | The foundation file is zero bytes. Restore the [foundation from case 08](08_stone_override_pavilion/foundation.usd). [Empty input](12_empty_layer/foundation.usd) |
 
 See the [diagnostic reference](../../docs/errors.md) for the complete code list.

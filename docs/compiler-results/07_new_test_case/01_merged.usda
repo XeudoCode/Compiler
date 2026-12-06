@@ -1,0 +1,698 @@
+#usda 1.0
+(
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    defaultPrim = "Residence"
+)
+def Xform "Residence"
+{
+    custom token compiler:layout = "foundation"
+    def Scope "Foundations"
+    {
+        def Xform "F1" (
+            references = @../../../hanok_usd/assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (-3, 0, -3)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-3.0, 0.0, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F2" (
+            references = @../../../hanok_usd/assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (-1.1, 0, -3)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-1.1, 0.0, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F3" (
+            references = @../../../hanok_usd/assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (0.8, 0, -3)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (0.8, 0.0, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F4" (
+            references = @../../../hanok_usd/assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (3, 0, -3)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (3.0, 0.0, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F5" (
+            references = @../../../hanok_usd/assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (-3, 0, 3)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-3.0, 0.0, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F6" (
+            references = @../../../hanok_usd/assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (-1.1, 0, 3)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-1.1, 0.0, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F7" (
+            references = @../../../hanok_usd/assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (0.8, 0, 3)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (0.8, 0.0, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F8" (
+            references = @../../../hanok_usd/assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (3, 0, 3)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (3.0, 0.0, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Frameworks"
+    {
+        def Xform "P1" (
+            references = @../../../hanok_usd/assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F1"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-3.0, 0.25, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P2" (
+            references = @../../../hanok_usd/assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F2"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-1.1, 0.25, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P3" (
+            references = @../../../hanok_usd/assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F3"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (0.8, 0.25, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P4" (
+            references = @../../../hanok_usd/assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F4"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (3.0, 0.25, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P5" (
+            references = @../../../hanok_usd/assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F5"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-3.0, 0.25, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P6" (
+            references = @../../../hanok_usd/assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F6"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-1.1, 0.25, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P7" (
+            references = @../../../hanok_usd/assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F7"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (0.8, 0.25, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P8" (
+            references = @../../../hanok_usd/assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F8"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (3.0, 0.25, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Floors"
+    {
+        def Xform "Floor_Kitchen" (
+            references = @../../../hanok_usd/assets/floor_stone_brick.usda@</Root>
+        )
+        {
+            string[] connect_pillars = ["P1", "P2", "P6", "P5"]
+            float elevation = 0.04
+            matrix4d xformOp:transform = ((1.9, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 6.0, 0), (-2.05, 0.29, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "Floor_Library" (
+            references = @../../../hanok_usd/assets/floor_wood_plank.usda@</Root>
+        )
+        {
+            string[] connect_pillars = ["P2", "P3", "P7", "P6"]
+            float elevation = 0.04
+            matrix4d xformOp:transform = ((1.9000000000000001, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 6.0, 0), (-0.15000000000000002, 0.29, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "Floor_Bedroom" (
+            references = @../../../hanok_usd/assets/floor_wood_plank.usda@</Root>
+        )
+        {
+            string[] connect_pillars = ["P3", "P4", "P8", "P7"]
+            float elevation = 0.04
+            matrix4d xformOp:transform = ((2.2, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 6.0, 0), (1.9, 0.29, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Walls"
+    {
+        def Xform "Wall_P1_P2"
+        {
+            string start_pillar = "P1"
+            string end_pillar = "P2"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, 1.0, 0), (-2.05, 0.25, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../hanok_usd/assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.22499999999999998, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-0.8374999999999999, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.22499999999999998, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (0.8374999999999999, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P2_P3"
+        {
+            string start_pillar = "P2"
+            string end_pillar = "P3"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, 1.0, 0), (-0.15000000000000002, 0.25, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../hanok_usd/assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.2250000000000001, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-0.8375, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.2250000000000001, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (0.8375, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P3_P4"
+        {
+            string start_pillar = "P3"
+            string end_pillar = "P4"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, 1.0, 0), (1.9, 0.25, -3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../hanok_usd/assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.3750000000000001, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-0.9125000000000001, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.3750000000000001, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (0.9125000000000001, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P4_P8" (
+            references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+        )
+        {
+            string start_pillar = "P4"
+            string end_pillar = "P8"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((0.0, 0, 6.0, 0), (0, 1.0192307692307692, 0, 0), (-1.0, 0, 0.0, 0), (3.0, 0.25, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "Wall_P8_P7"
+        {
+            string start_pillar = "P8"
+            string end_pillar = "P7"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((-1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, -1.0, 0), (1.9, 0.25, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../hanok_usd/assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.3750000000000001, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-0.9125000000000001, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.3750000000000001, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (0.9125000000000001, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P7_P6"
+        {
+            string start_pillar = "P7"
+            string end_pillar = "P6"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((-1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, -1.0, 0), (-0.15000000000000002, 0.25, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../hanok_usd/assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.2250000000000001, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-0.8375, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.2250000000000001, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (0.8375, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P6_P5"
+        {
+            string start_pillar = "P6"
+            string end_pillar = "P5"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((-1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, -1.0, 0), (-2.05, 0.25, 3.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../hanok_usd/assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.22499999999999998, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-0.8374999999999999, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((0.22499999999999998, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (0.8374999999999999, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P5_P1" (
+            references = @../../../hanok_usd/assets/wall_solid_plaster.usda@</Root>
+        )
+        {
+            string start_pillar = "P5"
+            string end_pillar = "P1"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((0.0, 0, -6.0, 0), (0, 1.0192307692307692, 0, 0), (1.0, 0, 0.0, 0), (-3.0, 0.25, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Roof"
+    {
+        def Xform "MainRoof" (
+            references = @../../../hanok_usd/assets/roof_hip_and_gable.usda@</Root>
+        )
+        {
+            custom float compiler:eave = 0.65
+            matrix4d xformOp:transform = ((1.4485851490256778, 0, 0.0, 0), (0, 1.6821206702674802, 0, 0), (-0.0, 0, 1.6821206702674802, 0), (0.0, 2.96, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Rooms"
+    {
+        def Xform "InnerWall_P2_P6" (
+            references = @../../../hanok_usd/assets/innerwall_paper.usda@</Root>
+        )
+        {
+            string start_pillar = "P2"
+            string end_pillar = "P6"
+            float thickness = 0.12
+            matrix4d xformOp:transform = ((0.0, 0, 6.0, 0), (0, 1.06, 0, 0), (-1.2, 0, 0.0, 0), (-1.1, 0.25, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "InnerWall_P3_P7" (
+            references = @../../../hanok_usd/assets/innerwall_paper.usda@</Root>
+        )
+        {
+            string start_pillar = "P3"
+            string end_pillar = "P7"
+            float thickness = 0.12
+            matrix4d xformOp:transform = ((0.0, 0, 6.0, 0), (0, 1.06, 0, 0), (-1.2, 0, 0.0, 0), (0.8, 0.25, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Scope "Room_Kitchen"
+        {
+            custom string compiler:role = "kitchen"
+            custom float2 compiler:bounds = (1.7, 5.6)
+            def Xform "BuiltIn_Cabinet" (
+                references = @../../../hanok_usd/assets/interior_cabinet.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-1.8299999999999998, 0.37039999999999995, -1.5399999999999998, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_KitchenCauldron" (
+                references = @../../../hanok_usd/assets/interior_cauldron.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-2.28, 0.37039999999999995, -2.3899999999999997, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_KitchenSoban" (
+                references = @../../../hanok_usd/assets/interior_low_table.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-2.6399999999999997, 0.37468999999999997, -1.4899999999999998, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Scope "Room_Library"
+        {
+            custom string compiler:role = "study"
+            custom float2 compiler:bounds = (1.7, 5.6)
+            def Xform "BuiltIn_Desk" (
+                references = @../../../hanok_usd/assets/interior_desk.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-0.524, 0.37, -1.79278, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_StudyCushion" (
+                references = @../../../hanok_usd/assets/interior_cushion.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-0.65139, 0.37239, -2.45139, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_StudyBookshelf" (
+                references = @../../../hanok_usd/assets/interior_bookshelf.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (0.37200000000000005, 0.37, -1.82278, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Scope "Room_Bedroom"
+        {
+            custom string compiler:role = "bedroom"
+            custom float2 compiler:bounds = (2.0, 5.6)
+            def Xform "BuiltIn_Chest" (
+                references = @../../../hanok_usd/assets/interior_chest.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (1.4049999999999998, 0.37, -0.6299999999999997, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_BedroomScreen" (
+                references = @../../../hanok_usd/assets/interior_screen.usda@</Root>
+                variants = {
+                string style = "sipjangsaeng"
+                }
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (1.83523, 0.37, -0.18299999999999947, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_BedroomBedding" (
+                references = @../../../hanok_usd/assets/interior_bedding.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (1.52, 0.37, -1.8899999999999997, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+    }
+    def Scope "Timberwork"
+    {
+        def Mesh "Beam_P1_P2"
+        {
+            point3f[] points = [(-3.11, 2.79, -3.11), (-0.9899999999999998, 2.79, -3.11), (-0.9899999999999998, 3.01, -3.11), (-3.11, 3.01, -3.11), (-3.11, 2.79, -2.89), (-0.9899999999999998, 2.79, -2.89), (-0.9899999999999998, 3.01, -2.89), (-3.11, 3.01, -2.89)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P1_P5"
+        {
+            point3f[] points = [(-3.11, 2.79, -3.11), (-2.89, 2.79, -3.11), (-2.89, 3.01, -3.11), (-3.11, 3.01, -3.11), (-3.11, 2.79, 3.11), (-2.89, 2.79, 3.11), (-2.89, 3.01, 3.11), (-3.11, 3.01, 3.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P2_P3"
+        {
+            point3f[] points = [(-1.21, 2.79, -3.11), (0.91, 2.79, -3.11), (0.91, 3.01, -3.11), (-1.21, 3.01, -3.11), (-1.21, 2.79, -2.89), (0.91, 2.79, -2.89), (0.91, 3.01, -2.89), (-1.21, 3.01, -2.89)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P2_P6"
+        {
+            point3f[] points = [(-1.2100000000000002, 2.79, -3.11), (-0.9900000000000001, 2.79, -3.11), (-0.9900000000000001, 3.01, -3.11), (-1.2100000000000002, 3.01, -3.11), (-1.2100000000000002, 2.79, 3.11), (-0.9900000000000001, 2.79, 3.11), (-0.9900000000000001, 3.01, 3.11), (-1.2100000000000002, 3.01, 3.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P3_P4"
+        {
+            point3f[] points = [(0.6899999999999997, 2.79, -3.11), (3.1100000000000003, 2.79, -3.11), (3.1100000000000003, 3.01, -3.11), (0.6899999999999997, 3.01, -3.11), (0.6899999999999997, 2.79, -2.89), (3.1100000000000003, 2.79, -2.89), (3.1100000000000003, 3.01, -2.89), (0.6899999999999997, 3.01, -2.89)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P3_P7"
+        {
+            point3f[] points = [(0.6900000000000001, 2.79, -3.11), (0.91, 2.79, -3.11), (0.91, 3.01, -3.11), (0.6900000000000001, 3.01, -3.11), (0.6900000000000001, 2.79, 3.11), (0.91, 2.79, 3.11), (0.91, 3.01, 3.11), (0.6900000000000001, 3.01, 3.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P4_P8"
+        {
+            point3f[] points = [(2.89, 2.79, -3.11), (3.11, 2.79, -3.11), (3.11, 3.01, -3.11), (2.89, 3.01, -3.11), (2.89, 2.79, 3.11), (3.11, 2.79, 3.11), (3.11, 3.01, 3.11), (2.89, 3.01, 3.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P5_P6"
+        {
+            point3f[] points = [(-3.11, 2.79, 2.89), (-0.9899999999999998, 2.79, 2.89), (-0.9899999999999998, 3.01, 2.89), (-3.11, 3.01, 2.89), (-3.11, 2.79, 3.11), (-0.9899999999999998, 2.79, 3.11), (-0.9899999999999998, 3.01, 3.11), (-3.11, 3.01, 3.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P6_P7"
+        {
+            point3f[] points = [(-1.21, 2.79, 2.89), (0.91, 2.79, 2.89), (0.91, 3.01, 2.89), (-1.21, 3.01, 2.89), (-1.21, 2.79, 3.11), (0.91, 2.79, 3.11), (0.91, 3.01, 3.11), (-1.21, 3.01, 3.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P7_P8"
+        {
+            point3f[] points = [(0.6899999999999997, 2.79, 2.89), (3.1100000000000003, 2.79, 2.89), (3.1100000000000003, 3.01, 2.89), (0.6899999999999997, 3.01, 2.89), (0.6899999999999997, 2.79, 3.11), (3.1100000000000003, 2.79, 3.11), (3.1100000000000003, 3.01, 3.11), (0.6899999999999997, 3.01, 3.11)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+    }
+    def Scope "Stonework"
+    {
+        def Mesh "Plinth"
+        {
+            point3f[] points = [(-3.59, -0.34, -3.59), (3.59, -0.34, -3.59), (3.59, 0.0, -3.59), (-3.59, 0.0, -3.59), (-3.59, -0.34, 3.59), (3.59, -0.34, 3.59), (3.59, 0.0, 3.59), (-3.59, 0.0, 3.59)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.3, 0.28, 0.25)]
+        }
+        def Mesh "Capstone"
+        {
+            point3f[] points = [(-3.62, -0.05, -3.62), (3.62, -0.05, -3.62), (3.62, 0.0, -3.62), (-3.62, 0.0, -3.62), (-3.62, -0.05, 3.62), (3.62, -0.05, 3.62), (3.62, 0.0, 3.62), (-3.62, 0.0, 3.62)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.46, 0.43, 0.39)]
+        }
+    }
+}

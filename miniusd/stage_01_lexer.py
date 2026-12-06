@@ -69,6 +69,10 @@ class HanokLexError(Exception):
         self.column = column
 
 
+class CorruptTextError(HanokLexError):
+    """A replacement or NUL character was found in the source text."""
+
+
 class Lexer:
     """Scan source text into the tokens consumed by the parser."""
 
@@ -114,6 +118,7 @@ class Lexer:
     MASTER_REGEX = re.compile(
         "|".join(f"(?P<{name}>{pattern})" for name, pattern in TOKEN_SPECIFICATION)
     )
+    CORRUPT_CHARACTER = re.compile("[\ufffd\x00]")
 
     def __init__(self, source: str):
         self.source = source
@@ -128,6 +133,9 @@ class Lexer:
             lexeme = match.group()
             column = match.start() - line_start + 1
 
+            corrupt = self.CORRUPT_CHARACTER.search(lexeme)
+            if corrupt:
+                raise CorruptTextError(f"unexpected character {ascii(corrupt.group())}", line, column + corrupt.start())
             if kind == "NEWLINE":
                 line += 1
                 line_start = match.end()
