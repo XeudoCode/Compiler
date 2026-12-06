@@ -1,0 +1,37 @@
+#usda 1.0
+
+def Xform "Cottage" {
+    custom token compiler:layout = "foundation"
+    def Scope "Foundations" {
+        def Xform "F1" (
+            references = @../../assets/foundation_brick.usda@</Root>
+        ) {
+            float3 position = (-3.7, 0, 2.05)
+        }
+        def Xform "F2" (
+            references = @../../assets/foundation_brick.usda@</Root>
+        ) {
+            float3 position = (-0.3, 0, 2.05)
+        }
+        def Xform "F3" (
+            references = @../../assets/foundation_brick.usda@</Root>
+        ) {
+            float3 position = (3.7, 0, 2.05)
+        }
+        def Xform "F4" (
+            references = @../../assets/foundation_brick.usda@</Root>
+        ) {
+            float3 position = (-3.7, 0, -2.05)
+        }
+        def Xform "F5" (
+            references = @../../assets/foundation_brick.usda@</Root>
+        ) {
+            float3 position = (-0.3, 0, -2.05)
+        }
+        def Xform "F6" (
+            references = @../../assets/foundation_brick.usda@</Root>
+        ) {
+            float3 position = (3.7, 0, -2.05)
+        }
+    }
+}

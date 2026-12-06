@@ -1,0 +1,18 @@
+#usda 1.0
+
+def Xform "Residence" {
+    def Scope "Rooms" {
+        def Scope "Room_Kitchen" {
+            custom string compiler:role = "kitchen"
+            custom float2 compiler:bounds = (3.75, 4.55)
+        }
+        def Scope "Room_Library" {
+            custom string compiler:role = "garage"
+            custom float2 compiler:bounds = (4.25, 4.55)
+        }
+        def Scope "Room_Bedroom" {
+            custom string compiler:role = "bedroom"
+            custom float2 compiler:bounds = (3.55, 4.55)
+        }
+    }
+}

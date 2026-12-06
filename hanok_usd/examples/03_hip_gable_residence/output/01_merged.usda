@@ -1,0 +1,698 @@
+#usda 1.0
+(
+    upAxis = "Y"
+    metersPerUnit = 1.0
+    defaultPrim = "Residence"
+)
+def Xform "Residence"
+{
+    custom token compiler:layout = "foundation"
+    def Scope "Foundations"
+    {
+        def Xform "F1" (
+            references = @../../../assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (-6, 0, 2.35)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-6.0, 0.0, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F2" (
+            references = @../../../assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (-2.1, 0, 2.35)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-2.1, 0.0, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F3" (
+            references = @../../../assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (2.3, 0, 2.35)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (2.3, 0.0, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F4" (
+            references = @../../../assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (6, 0, 2.35)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (6.0, 0.0, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F5" (
+            references = @../../../assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (-6, 0, -2.35)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-6.0, 0.0, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F6" (
+            references = @../../../assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (-2.1, 0, -2.35)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-2.1, 0.0, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F7" (
+            references = @../../../assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (2.3, 0, -2.35)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (2.3, 0.0, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "F8" (
+            references = @../../../assets/foundation_marble.usda@</Root>
+        )
+        {
+            float3 position = (6, 0, -2.35)
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (6.0, 0.0, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Frameworks"
+    {
+        def Xform "P1" (
+            references = @../../../assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F1"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-6.0, 0.25, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P2" (
+            references = @../../../assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F2"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-2.1, 0.25, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P3" (
+            references = @../../../assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F3"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (2.3, 0.25, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P4" (
+            references = @../../../assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F4"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (6.0, 0.25, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P5" (
+            references = @../../../assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F5"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-6.0, 0.25, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P6" (
+            references = @../../../assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F6"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-2.1, 0.25, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P7" (
+            references = @../../../assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F7"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (2.3, 0.25, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "P8" (
+            references = @../../../assets/frame_oak.usda@</Root>
+        )
+        {
+            string base_foundation = "F8"
+            float height = 2.65
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (6.0, 0.25, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Floors"
+    {
+        def Xform "Floor_Kitchen" (
+            references = @../../../assets/floor_stone_brick.usda@</Root>
+        )
+        {
+            string[] connect_pillars = ["P1", "P2", "P6", "P5"]
+            float elevation = 0.04
+            matrix4d xformOp:transform = ((3.9, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 4.7, 0), (-4.05, 0.29, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "Floor_Library" (
+            references = @../../../assets/floor_wood_plank.usda@</Root>
+        )
+        {
+            string[] connect_pillars = ["P2", "P3", "P7", "P6"]
+            float elevation = 0.04
+            matrix4d xformOp:transform = ((4.4, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 4.7, 0), (0.09999999999999987, 0.29, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "Floor_Bedroom" (
+            references = @../../../assets/floor_wood_plank.usda@</Root>
+        )
+        {
+            string[] connect_pillars = ["P3", "P4", "P8", "P7"]
+            float elevation = 0.04
+            matrix4d xformOp:transform = ((3.7, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 4.7, 0), (4.15, 0.29, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Walls"
+    {
+        def Xform "Wall_P1_P2"
+        {
+            string start_pillar = "P1"
+            string end_pillar = "P2"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, 1.0, 0), (-4.05, 0.25, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.225, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-1.3375, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.225, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (1.3375, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P2_P3"
+        {
+            string start_pillar = "P2"
+            string end_pillar = "P3"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, 1.0, 0), (0.09999999999999987, 0.25, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.475, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-1.4625000000000001, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.475, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (1.4625000000000001, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P3_P4"
+        {
+            string start_pillar = "P3"
+            string end_pillar = "P4"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, 1.0, 0), (4.15, 0.25, 2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.125, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-1.2875, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.125, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (1.2875, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P4_P8" (
+            references = @../../../assets/wall_solid_plaster.usda@</Root>
+        )
+        {
+            string start_pillar = "P4"
+            string end_pillar = "P8"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((0.0, 0, -4.7, 0), (0, 1.0192307692307692, 0, 0), (1.0, 0, 0.0, 0), (6.0, 0.25, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "Wall_P8_P7"
+        {
+            string start_pillar = "P8"
+            string end_pillar = "P7"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((-1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, -1.0, 0), (4.15, 0.25, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.125, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-1.2875, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.125, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (1.2875, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P7_P6"
+        {
+            string start_pillar = "P7"
+            string end_pillar = "P6"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((-1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, -1.0, 0), (0.09999999999999987, 0.25, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.475, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-1.4625000000000001, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.475, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (1.4625000000000001, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P6_P5"
+        {
+            string start_pillar = "P6"
+            string end_pillar = "P5"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((-1.0, 0, 0.0, 0), (0, 1, 0, 0), (-0.0, 0, -1.0, 0), (-4.05, 0.25, -2.35, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+            def Xform "Changho" (
+                references = @../../../assets/window_grid_lattice.usda@</Root>
+            )
+            {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+                matrix4d xformOp:transform = ((1.3888888888888888, 0, 0.0, 0), (0, 1.0666666666666667, 0, 0), (-0.0, 0, 1.1875, 0), (0.0, 0.21500000000000008, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_1" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.225, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (-1.3375, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_2" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.225, 0, 0.0, 0), (0, 1.0192307692307692, 0, 0), (-0.0, 0, 1.0, 0), (1.3375, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_3" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.08269230769230772, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 0.0, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Panel_4" (
+                references = @../../../assets/wall_solid_plaster.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.45, 0, 0.0, 0), (0, 0.19807692307692312, 0, 0), (-0.0, 0, 1.0, 0), (0.0, 2.135, 0.0, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Xform "Wall_P5_P1" (
+            references = @../../../assets/wall_solid_plaster.usda@</Root>
+        )
+        {
+            string start_pillar = "P5"
+            string end_pillar = "P1"
+            float thickness = 0.18
+            matrix4d xformOp:transform = ((0.0, 0, 4.7, 0), (0, 1.0192307692307692, 0, 0), (-1.0, 0, 0.0, 0), (-6.0, 0.25, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Roof"
+    {
+        def Xform "MainRoof" (
+            references = @../../../assets/roof_hip_and_gable.usda@</Root>
+        )
+        {
+            custom float compiler:eave = 0.65
+            matrix4d xformOp:transform = ((2.6392030797317143, 0, 0.0, 0), (0, 1.3825649344664221, 0, 0), (-0.0, 0, 1.3825649344664221, 0), (0.0, 2.96, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+    def Scope "Rooms"
+    {
+        def Xform "InnerWall_P2_P6" (
+            references = @../../../assets/innerwall_paper.usda@</Root>
+        )
+        {
+            string start_pillar = "P2"
+            string end_pillar = "P6"
+            float thickness = 0.12
+            matrix4d xformOp:transform = ((0.0, 0, -4.7, 0), (0, 1.06, 0, 0), (1.2, 0, 0.0, 0), (-2.1, 0.25, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Xform "InnerWall_P3_P7" (
+            references = @../../../assets/innerwall_paper.usda@</Root>
+        )
+        {
+            string start_pillar = "P3"
+            string end_pillar = "P7"
+            float thickness = 0.12
+            matrix4d xformOp:transform = ((0.0, 0, -4.7, 0), (0, 1.06, 0, 0), (1.2, 0, 0.0, 0), (2.3, 0.25, 0.0, 1))
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+        def Scope "Room_Kitchen"
+        {
+            custom string compiler:role = "kitchen"
+            custom float2 compiler:bounds = (3.75, 4.55)
+            def Xform "BuiltIn_Cabinet" (
+                references = @../../../assets/interior_cabinet.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-3.5149999999999997, 0.37039999999999995, -2.065, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_KitchenCauldron" (
+                references = @../../../assets/interior_cauldron.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-5.305, 0.37039999999999995, -1.8649999999999998, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_KitchenSoban" (
+                references = @../../../assets/interior_low_table.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-4.325, 0.37468999999999997, -2.0149999999999997, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Scope "Room_Library"
+        {
+            custom string compiler:role = "study"
+            custom float2 compiler:bounds = (4.25, 4.55)
+            def Xform "BuiltIn_Desk" (
+                references = @../../../assets/interior_desk.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-0.7517800000000006, 0.37, -2.065, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_StudyCushion" (
+                references = @../../../assets/interior_cushion.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (-1.6763900000000005, 0.37239, -1.92639, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_StudyBookshelf" (
+                references = @../../../assets/interior_bookshelf.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (0.14421999999999952, 0.37, -2.0949999999999998, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+        def Scope "Room_Bedroom"
+        {
+            custom string compiler:role = "bedroom"
+            custom float2 compiler:bounds = (3.55, 4.55)
+            def Xform "BuiltIn_Chest" (
+                references = @../../../assets/interior_chest.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (4.220000000000001, 0.37, -2.025, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_BedroomScreen" (
+                references = @../../../assets/interior_screen.usda@</Root>
+                variants = {
+                string style = "sipjangsaeng"
+                }
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (3.3102300000000007, 0.37, -0.2629999999999998, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+            def Xform "Preset_BedroomBedding" (
+                references = @../../../assets/interior_bedding.usda@</Root>
+            )
+            {
+                matrix4d xformOp:transform = ((1.0, 0, 0.0, 0), (0, 1.0, 0, 0), (-0.0, 0, 1.0, 0), (2.9950000000000006, 0.37, -1.3649999999999998, 1))
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+    }
+    def Scope "Timberwork"
+    {
+        def Mesh "Beam_P1_P2"
+        {
+            point3f[] points = [(-6.109999999999999, 2.79, 2.24), (-1.9899999999999998, 2.79, 2.24), (-1.9899999999999998, 3.01, 2.24), (-6.109999999999999, 3.01, 2.24), (-6.109999999999999, 2.79, 2.46), (-1.9899999999999998, 2.79, 2.46), (-1.9899999999999998, 3.01, 2.46), (-6.109999999999999, 3.01, 2.46)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P1_P5"
+        {
+            point3f[] points = [(-6.11, 2.79, -2.46), (-5.89, 2.79, -2.46), (-5.89, 3.01, -2.46), (-6.11, 3.01, -2.46), (-6.11, 2.79, 2.46), (-5.89, 2.79, 2.46), (-5.89, 3.01, 2.46), (-6.11, 3.01, 2.46)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P2_P3"
+        {
+            point3f[] points = [(-2.21, 2.79, 2.24), (2.41, 2.79, 2.24), (2.41, 3.01, 2.24), (-2.21, 3.01, 2.24), (-2.21, 2.79, 2.46), (2.41, 2.79, 2.46), (2.41, 3.01, 2.46), (-2.21, 3.01, 2.46)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P2_P6"
+        {
+            point3f[] points = [(-2.21, 2.79, -2.46), (-1.99, 2.79, -2.46), (-1.99, 3.01, -2.46), (-2.21, 3.01, -2.46), (-2.21, 2.79, 2.46), (-1.99, 2.79, 2.46), (-1.99, 3.01, 2.46), (-2.21, 3.01, 2.46)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P3_P4"
+        {
+            point3f[] points = [(2.1900000000000004, 2.79, 2.24), (6.11, 2.79, 2.24), (6.11, 3.01, 2.24), (2.1900000000000004, 3.01, 2.24), (2.1900000000000004, 2.79, 2.46), (6.11, 2.79, 2.46), (6.11, 3.01, 2.46), (2.1900000000000004, 3.01, 2.46)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P3_P7"
+        {
+            point3f[] points = [(2.19, 2.79, -2.46), (2.4099999999999997, 2.79, -2.46), (2.4099999999999997, 3.01, -2.46), (2.19, 3.01, -2.46), (2.19, 2.79, 2.46), (2.4099999999999997, 2.79, 2.46), (2.4099999999999997, 3.01, 2.46), (2.19, 3.01, 2.46)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P4_P8"
+        {
+            point3f[] points = [(5.89, 2.79, -2.46), (6.11, 2.79, -2.46), (6.11, 3.01, -2.46), (5.89, 3.01, -2.46), (5.89, 2.79, 2.46), (6.11, 2.79, 2.46), (6.11, 3.01, 2.46), (5.89, 3.01, 2.46)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P5_P6"
+        {
+            point3f[] points = [(-6.109999999999999, 2.79, -2.46), (-1.9899999999999998, 2.79, -2.46), (-1.9899999999999998, 3.01, -2.46), (-6.109999999999999, 3.01, -2.46), (-6.109999999999999, 2.79, -2.24), (-1.9899999999999998, 2.79, -2.24), (-1.9899999999999998, 3.01, -2.24), (-6.109999999999999, 3.01, -2.24)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P6_P7"
+        {
+            point3f[] points = [(-2.21, 2.79, -2.46), (2.41, 2.79, -2.46), (2.41, 3.01, -2.46), (-2.21, 3.01, -2.46), (-2.21, 2.79, -2.24), (2.41, 2.79, -2.24), (2.41, 3.01, -2.24), (-2.21, 3.01, -2.24)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+        def Mesh "Beam_P7_P8"
+        {
+            point3f[] points = [(2.1900000000000004, 2.79, -2.46), (6.11, 2.79, -2.46), (6.11, 3.01, -2.46), (2.1900000000000004, 3.01, -2.46), (2.1900000000000004, 2.79, -2.24), (6.11, 2.79, -2.24), (6.11, 3.01, -2.24), (2.1900000000000004, 3.01, -2.24)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.26, 0.13, 0.065)]
+        }
+    }
+    def Scope "Stonework"
+    {
+        def Mesh "Plinth"
+        {
+            point3f[] points = [(-6.59, -0.34, -2.94), (6.59, -0.34, -2.94), (6.59, 0.0, -2.94), (-6.59, 0.0, -2.94), (-6.59, -0.34, 2.94), (6.59, -0.34, 2.94), (6.59, 0.0, 2.94), (-6.59, 0.0, 2.94)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.3, 0.28, 0.25)]
+        }
+        def Mesh "Capstone"
+        {
+            point3f[] points = [(-6.62, -0.05, -2.97), (6.62, -0.05, -2.97), (6.62, 0.0, -2.97), (-6.62, 0.0, -2.97), (-6.62, -0.05, 2.97), (6.62, -0.05, 2.97), (6.62, 0.0, 2.97), (-6.62, 0.0, 2.97)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 3, 7, 6, 2, 1, 2, 6, 5, 0, 4, 7, 3]
+            token subdivisionScheme = "none"
+            color3f[] primvars:displayColor = [(0.46, 0.43, 0.39)]
+        }
+    }
+}

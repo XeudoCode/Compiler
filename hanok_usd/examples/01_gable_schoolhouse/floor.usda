@@ -1,0 +1,20 @@
+#usda 1.0
+
+def Xform "Seodang" {
+    def Scope "Floors" {
+        def Xform "Floor_Study" (
+            references = @../../assets/floor_wood_plank.usda@</Root>
+        ) {
+            string[] connect_pillars = ["P1", "P2", "P5", "P4"]
+            float elevation = 0.04
+            string material = "wood_maru"
+        }
+        def Xform "Floor_Archive" (
+            references = @../../assets/floor_wood_plank.usda@</Root>
+        ) {
+            string[] connect_pillars = ["P2", "P3", "P6", "P5"]
+            float elevation = 0.04
+            string material = "wood_maru"
+        }
+    }
+}

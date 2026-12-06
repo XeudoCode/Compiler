@@ -1,0 +1,31 @@
+#usda 1.0
+
+def Xform "Pavilion" {
+    custom token compiler:layout = "foundation"
+    def Scope "Foundations" {
+        def Xform "F1" (
+            references = @../../assets/foundation_granite.usda@</Root>
+        ) {
+            float3 position = (-2, 0, 2)
+            string material = "granite"
+        }
+        def Xform "F2" (
+            references = @../../assets/foundation_granite.usda@</Root>
+        ) {
+            float3 position = (2, 0, 2)
+        }
+        def Xform "F3" (
+            references = @../../assets/foundation_granite.usda@</Root>
+        ) {
+            float3 position = (2, 0, -2)
+        }
+        def Xform "F4" (
+            references = @../../assets/foundation_granite.usda@</Root>
+        ) {
+            float3 position = (-2, 0, -2)
+        }
+        over "F1" {
+            string material = "weathered_granite"
+        }
+    }
+}

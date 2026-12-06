@@ -1,0 +1,14 @@
+#usda 1.0
+
+def Xform "Seodang" {
+    def Scope "Rooms" {
+        def Xform "InnerWall_P2_P5" (
+            references = @../../assets/innerwall_paper.usda@</Root>
+        ) {
+            string start_pillar = "P2"
+            string end_pillar = "P5"
+            float thickness = 0.12
+            string material = "hanji"
+        }
+    }
+}

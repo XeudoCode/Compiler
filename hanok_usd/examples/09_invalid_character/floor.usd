@@ -1,0 +1,12 @@
+#usda 1.0
+
+def Xform "Pavilion" {
+    def Scope "Floors" {
+        def Xform "Floor_Deck" (
+            references = @../../assets/floor_wood_plank.usda@</Root>
+        ) {
+            string[] connect_pillars = ["P1", "P2", "P3", "P4"]
+            float elevation = 0.04
+        }
+    }
+}

@@ -1,0 +1,24 @@
+#usda 1.0
+
+def Xform "Cottage" {
+    def Scope "Walls" {
+        over Xform "Wall_P1_P2" {
+            def Xform "Changho" (
+                references = @../../assets/window_strip_lattice.usda@</Root>
+            ) {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+            }
+        }
+        over Xform "Wall_P2_P3" {
+            def Xform "Changho" (
+                references = @../../assets/window_strip_lattice.usda@</Root>
+            ) {
+                float2 size = (1.45, 1.92)
+                float2 position_offset = (0, -0.15)
+                bool is_open = false
+            }
+        }
+    }
+}

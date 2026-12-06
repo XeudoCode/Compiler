@@ -1,0 +1,18 @@
+#usda 1.0
+
+def Xform "Cottage" {
+    def Scope "Floors" {
+        def Xform "Floor_Kitchen" (
+            references = @../../assets/floor_stone_brick.usda@</Root>
+        ) {
+            string[] connect_pillars = ["P1", "P2", "P5", "P4"]
+            float elevation = 0.04
+        }
+        def Xform "Floor_Bedroom" (
+            references = @../../assets/floor_wood_plank.usda@</Root>
+        ) {
+            string[] connect_pillars = ["P2", "P3", "P6", "P5"]
+            float elevation = 0.04
+        }
+    }
+}

@@ -1,0 +1,16 @@
+#usda 1.0
+
+def Xform "Seodang" {
+    def Scope "Rooms" {
+        over Scope "Room_Study" {
+            def Xform "Preset_StudyDesk" (
+                references = @../../assets/interior_desk.usda@</Root>
+            ) {}
+        }
+        over Scope "Room_Archive" {
+            def Xform "Preset_StudyDesk" (
+                references = @../../assets/interior_desk.usda@</Root>
+            ) {}
+        }
+    }
+}

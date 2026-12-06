@@ -1,0 +1,20 @@
+#usda 1.0
+
+def Xform "Residence" {
+    def Scope "Rooms" {
+        def Xform "InnerWall_P2_P6" (
+            references = @../../assets/innerwall_paper.usda@</Root>
+        ) {
+            string start_pillar = "P2"
+            string end_pillar = "P6"
+            float thickness = 0.12
+        }
+        def Xform "InnerWall_P3_P7" (
+            references = @../../assets/innerwall_paper.usda@</Root>
+        ) {
+            string start_pillar = "P3"
+            string end_pillar = "P7"
+            float thickness = 0.12
+        }
+    }
+}

@@ -1,0 +1,16 @@
+# Local Python and Jupyter files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local builds from Python and the presentation notebook
+/output/
+/hanok_usd/examples/*/output/

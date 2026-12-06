@@ -1,0 +1,60 @@
+#usda 1.0
+
+def Xform "Seodang" {
+    def Scope "Walls" {
+        def Xform "Wall_P1_P2" (
+            references = @../../assets/wall_solid_plaster.usda@</Root>
+        ) {
+            string start_pillar = "P1"
+            string end_pillar = "P2"
+            float thickness = 0.18
+            string material = "plaster"
+            custom bool compiler:occludes_interior = false
+        }
+        def Xform "Wall_P5_P4" (
+            references = @../../assets/wall_solid_plaster.usda@</Root>
+        ) {
+            string start_pillar = "P5"
+            string end_pillar = "P4"
+            float thickness = 0.18
+            string material = "plaster"
+            custom bool compiler:occludes_interior = false
+        }
+        def Xform "Wall_P4_P1" (
+            references = @../../assets/wall_solid_plaster.usda@</Root>
+        ) {
+            string start_pillar = "P4"
+            string end_pillar = "P1"
+            float thickness = 0.18
+            string material = "plaster"
+            custom bool compiler:occludes_interior = false
+        }
+        def Xform "Wall_P2_P3" (
+            references = @../../assets/wall_solid_plaster.usda@</Root>
+        ) {
+            string start_pillar = "P2"
+            string end_pillar = "P3"
+            float thickness = 0.18
+            string material = "plaster"
+            custom bool compiler:occludes_interior = false
+        }
+        def Xform "Wall_P6_P5" (
+            references = @../../assets/wall_solid_plaster.usda@</Root>
+        ) {
+            string start_pillar = "P6"
+            string end_pillar = "P5"
+            float thickness = 0.18
+            string material = "plaster"
+            custom bool compiler:occludes_interior = true
+        }
+        def Xform "Wall_P3_P6" (
+            references = @../../assets/wall_solid_plaster.usda@</Root>
+        ) {
+            string start_pillar = "P3"
+            string end_pillar = "P6"
+            float thickness = 0.18
+            string material = "plaster"
+            custom bool compiler:occludes_interior = false
+        }
+    }
+}

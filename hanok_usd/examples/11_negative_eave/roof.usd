@@ -1,0 +1,11 @@
+#usda 1.0
+
+def Xform "Pavilion" {
+    def Scope "Roof" {
+        def Xform "MainRoof" (
+            references = @../../assets/roof_gable.usda@</Root>
+        ) {
+            custom float compiler:eave = -0.5
+        }
+    }
+}

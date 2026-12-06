@@ -1,0 +1,42 @@
+#usda 1.0
+
+def Xform "Seodang" {
+    def Scope "Frameworks" {
+        def Xform "P1" (
+            references = @../../assets/frame_pine.usda@</Root>
+        ) {
+            string base_foundation = "F1"
+            float height = 2.38
+        }
+        def Xform "P2" (
+            references = @../../assets/frame_pine.usda@</Root>
+        ) {
+            string base_foundation = "F2"
+            float height = 2.38
+        }
+        def Xform "P3" (
+            references = @../../assets/frame_pine.usda@</Root>
+        ) {
+            string base_foundation = "F3"
+            float height = 2.38
+        }
+        def Xform "P4" (
+            references = @../../assets/frame_pine.usda@</Root>
+        ) {
+            string base_foundation = "F4"
+            float height = 2.38
+        }
+        def Xform "P5" (
+            references = @../../assets/frame_pine.usda@</Root>
+        ) {
+            string base_foundation = "F5"
+            float height = 2.38
+        }
+        def Xform "P6" (
+            references = @../../assets/frame_pine.usda@</Root>
+        ) {
+            string base_foundation = "F6"
+            float height = 2.38
+        }
+    }
+}

@@ -1,0 +1,14 @@
+#usda 1.0
+
+def Xform "Seodang" {
+    def Scope "Rooms" {
+        def Scope "Room_Study" {
+            custom string compiler:role = "study"
+            custom float2 compiler:bounds = (3, 3.45)
+        }
+        def Scope "Room_Archive" {
+            custom string compiler:role = "study"
+            custom float2 compiler:bounds = (3, 3.45)
+        }
+    }
+}

@@ -1,0 +1,18 @@
+#usda 1.0
+
+def Xform "Cottage" {
+    def Scope "Rooms" {
+        over Scope "Room_Kitchen" {
+            def Xform "BuiltIn_Cabinet" (
+                references = @../../assets/interior_cabinet.usda@</Root>
+            ) {
+            }
+        }
+        over Scope "Room_Bedroom" {
+            def Xform "BuiltIn_Chest" (
+                references = @../../assets/interior_chest.usda@</Root>
+            ) {
+            }
+        }
+    }
+}
