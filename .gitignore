@@ -14,3 +14,7 @@ Thumbs.db
 # Local builds from Python and the presentation notebook
 /output/
 /hanok_usd/examples/*/output/
+
+# Presentation documents kept in the local distribution
+*.[hH][tT][mM][lL]
+*.[pP][dD][fF]

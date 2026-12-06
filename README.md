@@ -115,4 +115,4 @@ python -m unittest discover -s tests -v
 | 8–9 min | Run the instructor's input and show the exit code. |
 | 9–10 min | Both presenters explain the code on GitHub and discuss the [AI use record](docs/AI_USAGE.md). |
 
-**More documentation** · [Notebook compiler guide (Korean PDF)](docs/Notebook%20Compiler%20Guide.pdf) · [Line-by-line code guide (Korean HTML)](docs/Line-by-Line%20Code%20Guide.html)
+The local presentation ZIP also includes the Korean notebook guide and line-by-line code guide in the `docs/` folder.

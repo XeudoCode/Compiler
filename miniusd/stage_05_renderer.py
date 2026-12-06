@@ -471,16 +471,66 @@ def load_meshes(path):
     return {"meshes": meshes, "hidden": hidden_count, "up": layer.metadata.get("upAxis", "Y")}
 
 
+def _preview_pixels(triangles, colors, up):
+    """Draw an orthographic view with per-pixel depth so hidden faces stay hidden."""
+    import numpy as np
+
+    width, height = 966, 540
+    sample = 2
+    elevation = radians(22)
+    azimuth = radians(43 if up == "y" else -46)
+    eye = np.array([cos(azimuth) * cos(elevation), sin(azimuth) * cos(elevation), sin(elevation)])
+    vertical = np.array([0, 0, 1])
+    if up == "y":
+        eye, vertical = np.roll(eye, -1), np.roll(vertical, -1)
+    right = np.cross(vertical, eye)
+    right /= np.linalg.norm(right)
+    screen_up = np.cross(eye, right)
+    projected = triangles @ np.stack((right, -screen_up, eye)).T
+
+    # Fit both screen axes with one scale to preserve the proportions of the house.
+    xy = projected[:, :, :2]
+    low = xy.min(axis=(0, 1))
+    high = xy.max(axis=(0, 1))
+    size = np.array([width, height]) * sample
+    scale = 0.87 * np.min(size / np.maximum(high - low, 1e-9))
+    xy[:] = (xy - (low + high) / 2) * scale + size / 2
+    first = np.maximum(np.ceil(xy.min(axis=1)).astype(int), 0)
+    last = np.minimum(np.floor(xy.max(axis=1)).astype(int), size - 1)
+    pixels = np.full((height * sample, width * sample, 3), [246, 248, 247], dtype=np.uint8)
+    depth = np.full(pixels.shape[:2], -np.inf)
+    depth_epsilon = max(np.ptp(projected[:, :, 2]), 1.0) * 1e-10
+    rgb = np.rint(colors * 255).astype(np.uint8)
+
+    for (a, b, c), (x0, y0), (x1, y1), color in zip(projected, first, last, rgb):
+        if x0 > x1 or y0 > y1:
+            continue
+        ab, ac = b - a, c - a
+        area = ab[0] * ac[1] - ab[1] * ac[0]
+        if abs(area) < 1e-10:
+            continue
+        dx = np.arange(x0, x1 + 1) - a[0]
+        dy = np.arange(y0, y1 + 1)[:, None] - a[1]
+        u = (dx * ac[1] - dy * ac[0]) / area
+        v = (dy * ab[0] - dx * ab[1]) / area
+        z = a[2] + u * ab[2] + v * ac[2]
+        region = np.s_[y0:y1 + 1, x0:x1 + 1]
+        # Only covered samples closer to the camera can replace the visible surface.
+        visible = (u >= 0) & (v >= 0) & (u + v <= 1) & (z > depth[region] + depth_epsilon)
+        np.copyto(depth[region], z, where=visible)
+        np.copyto(pixels[region], color, where=visible[:, :, None])
+
+    return pixels.reshape(height, sample, width, sample, 3).mean(axis=(1, 3)).astype(np.uint8)
+
+
 def show_model(scene, title="Hanok"):
     """Embed an offline Plotly viewer and a static PNG for notebook preview clients."""
     import io
     import numpy as np
     import plotly.graph_objects as go
     from plotly.offline import get_plotlyjs
-    from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.figure import Figure
+    from matplotlib.image import imsave
     from matplotlib.colors import to_rgb
-    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
     from IPython.display import display
 
     groups = {}
@@ -548,22 +598,8 @@ def show_model(scene, title="Hanok"):
     light = np.array([0.4, 0.85, 0.35]) if up == "y" else np.array([0.4, -0.35, 0.85])
     shade = 0.62 + 0.38 * np.abs((normals / np.maximum(lengths, 1e-12)) @ light)
     colors = np.clip(np.asarray(face_colors) * shade[:, None], 0, 1)
-    preview = Figure(figsize=(8.4, 4.7), dpi=115, facecolor="#f6f8f7")
-    FigureCanvasAgg(preview)
-    ax = preview.add_axes([0, 0, 1, 1], projection="3d", facecolor="#f6f8f7")
-    ax.add_collection3d(
-        Poly3DCollection(triangles, facecolors=colors, edgecolors="none")
-    )
-    points = triangles.reshape(-1, 3)
-    low, high = points.min(axis=0), points.max(axis=0)
-    spans = np.maximum(high - low, 1e-5)
-    for setter, lo, sz in zip((ax.set_xlim, ax.set_ylim, ax.set_zlim), low, spans):
-        setter(lo - 0.03 * sz, lo + 1.03 * sz)
-    ax.set_box_aspect(spans)
-    ax.view_init(elev=22, azim=43 if up == "y" else -46, vertical_axis=up)
-    ax.set_axis_off()
     buf = io.BytesIO()
-    preview.savefig(buf, format="png", facecolor=preview.get_facecolor())
+    imsave(buf, _preview_pixels(triangles, colors, up), format="png")
     png = base64.b64encode(buf.getvalue()).decode("ascii")
 
     # srcdoc keeps the JavaScript bundle and mesh arrays inside the saved notebook.
