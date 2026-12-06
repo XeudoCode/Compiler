@@ -1,31 +1,28 @@
-# Author a Hanok in MiniUSD
+# Build a one-room hanok
 
-Build a one-room reading house with a timber frame, clay walls, a lattice opening and a gable roof. Each of the nine file blocks below is complete. At the end you can compile the house, open it in the notebook and lift the roof to see the desk.
+Build a 4.0 × 3.6 m reading house with four granite footings, pine pillars, a lattice window and a gable roof. The nine files below form one complete example named `ReadingHouse`.
 
-## 1. Lay out the house
+[Set up](#set-up-the-folder) · [Structure](#structure) · [Envelope](#envelope) · [Rooms and furniture](#rooms-and-furniture) · [Compile and view](#compile-and-view)
 
-From the repository root, create `hanok_usd/examples/reading_house/`. Save the nine blocks there as UTF-8 text, using the filenames shown. This location matters: `../../assets/` leads from each input file to the shared [asset library](../hanok_usd/assets/).
+## Set up the folder
 
-The four posts form a rectangle 4 m wide and 3.6 m deep. Coordinates are `(X, Y, Z)`, with Y pointing up. Each post stands on the foundation with the same number. Looking down from above:
+1. Create `hanok_usd/examples/reading_house/`. Save each of the nine examples there as a UTF-8 file with the indicated name.
+2. Start each file with `#usda 1.0` and use the same root name, `ReadingHouse`. The compiler merges the nine declarations into that root.
+3. Use `def` to declare an object and `over` to add to one that exists. The references starting with `../../assets/` resolve from this folder to the shared [asset library](../hanok_usd/assets/).
 
-```text
-                  X = -2                  X = +2
-Z = +1.8          P1 ─── lattice opening ─── P2
-                  │                          │
-                  │        Floor_Study       │
-                  │                          │
-Z = -1.8          P4 ─────────────────────── P3
-```
+| Build in this order | Files | What they establish |
+| --- | --- | --- |
+| Structure | `foundation.usd`, `framework.usd`, `floor.usd` | Four coordinates, four pillars and the deck they support |
+| Envelope | `wall.usd`, `door_window.usd`, `roof.usd` | Four wall spans, a centered opening and the roof overhang |
+| Rooms and furniture | `inner_wall.usd`, `room.usd`, `interior.usd` | A single study, its floor bounds and furnishings |
 
-Every file starts with `#usda 1.0` and contributes to the same root, `ReadingHouse`. A `def` declares a named scene object (a *prim*). An `over` reopens an existing prim at the same path so a later layer can add a window or furniture. The compiler accepts its MiniUSD text grammar in either `.usd` or `.usda` files. Use one file per part name.
+## Structure
 
-## 2. Set the foundations, posts and floor
+### 01 · `foundation.usd`
 
-### `foundation.usd`
+Place F1–F4 around the perimeter. The `foundation` layout uses these stone positions to place the rest of the house.
 
-Set `compiler:layout` to `"foundation"` to request automatic placement. These four positions drive the rest of the house. In an asset reference, the text between the at signs names the external file and `</Root>` selects its geometry.
-
-```usda
+```usd
 #usda 1.0
 def Xform "ReadingHouse" {
     custom token compiler:layout = "foundation"
@@ -46,11 +43,11 @@ def Xform "ReadingHouse" {
 }
 ```
 
-### `framework.usd`
+### 02 · `framework.usd`
 
-Give each post its own foundation and the same positive height. Keeping the foundation asset and elevation consistent also keeps the post seats level.
+Give each stone one pine pillar. All four pillars are 2.6 m tall and name their supporting stone in `base_foundation`.
 
-```usda
+```usd
 #usda 1.0
 def Xform "ReadingHouse" {
     def Scope "Frameworks" {
@@ -74,11 +71,11 @@ def Xform "ReadingHouse" {
 }
 ```
 
-### `floor.usd`
+### 03 · `floor.usd`
 
-Trace the perimeter in order. Automatic placement uses four distinct posts at the corners of an axis-aligned rectangle. The suffix `Study` pairs this floor with `Room_Study` below.
+List the four pillars in perimeter order. The suffix in `Floor_Study` pairs this floor with `Room_Study`.
 
-```usda
+```usd
 #usda 1.0
 def Xform "ReadingHouse" {
     def Scope "Floors" {
@@ -90,13 +87,13 @@ def Xform "ReadingHouse" {
 }
 ```
 
-## 3. Enclose the room and place the roof
+## Envelope
 
-### `wall.usd`
+### 04 · `wall.usd`
 
-Each wall connects two posts. Adjacent walls can share an endpoint. Give them positive thickness and avoid crossing or overlapping segments.
+Connect each wall to two pillars. Adjacent walls share a corner. Their spans must not cross.
 
-```usda
+```usd
 #usda 1.0
 def Xform "ReadingHouse" {
     def Scope "Walls" {
@@ -124,11 +121,11 @@ def Xform "ReadingHouse" {
 }
 ```
 
-### `door_window.usd`
+### 05 · `door_window.usd`
 
-Reopen `/ReadingHouse/Walls/Front` and add its lattice opening. Both `size` and `position_offset` are in metres in the wall's local plane. An offset of `(0, 0)` centers the opening. Here the 1.5 × 1.8 m opening fits within a 4 × 2.6 m wall.
+Reopen `Front` with `over`. The zero offset centers its 1.5 × 1.8 m lattice window.
 
-```usda
+```usd
 #usda 1.0
 def Xform "ReadingHouse" {
     def Scope "Walls" {
@@ -143,11 +140,11 @@ def Xform "ReadingHouse" {
 }
 ```
 
-### `roof.usd`
+### 06 · `roof.usd`
 
-Declare one roof. The compiler fits it to the post footprint and extends it on each side by the positive eave distance.
+Reference one gable roof. The 0.55 m eave extends beyond the pillars on each side.
 
-```usda
+```usd
 #usda 1.0
 def Xform "ReadingHouse" {
     def Scope "Roof" {
@@ -158,24 +155,24 @@ def Xform "ReadingHouse" {
 }
 ```
 
-## 4. Define the room and furnish it
+## Rooms and furniture
 
-### `inner_wall.usd`
+### 07 · `inner_wall.usd`
 
-This one-room plan has no partition. The folder loader still expects this file, so it contributes an empty `Rooms` scope. For a two-room plan, place an `InnerWall_...` prim here with an inner-wall asset, two endpoint posts and a thickness. [Two-room partition example](../hanok_usd/examples/02_hip_cottage/inner_wall.usd)
+Keep the `Rooms` scope empty in this layer because the reading house has one room. For a partitioned example, see the [cottage partition](../hanok_usd/examples/02_hip_cottage/inner_wall.usd).
 
-```usda
+```usd
 #usda 1.0
 def Xform "ReadingHouse" {
     def Scope "Rooms" {}
 }
 ```
 
-### `room.usd`
+### 08 · `room.usd`
 
-Use the floor's suffix in the room name. The bounds give the furniture layout a 3.8 × 3.4 m area inside the 4 × 3.6 m floor. The supported room roles are `study`, `bedroom` and `kitchen`. Each selects a different furniture preset.
+Set the room role to `study`. The compiler supports `study`, `bedroom` and `kitchen`, each with its own furniture preset.
 
-```usda
+```usd
 #usda 1.0
 def Xform "ReadingHouse" {
     def Scope "Rooms" {
@@ -187,11 +184,11 @@ def Xform "ReadingHouse" {
 }
 ```
 
-### `interior.usd`
+### 09 · `interior.usd`
 
-Reopen the room to supply a desk explicitly. The study preset recognizes the desk asset and adds its other furnishings, including a bookshelf and a cushion.
+Reopen `Room_Study` and add a writing desk. The study preset supplies the bookshelf and cushion.
 
-```usda
+```usd
 #usda 1.0
 def Xform "ReadingHouse" {
     def Scope "Rooms" {
@@ -202,34 +199,31 @@ def Xform "ReadingHouse" {
 }
 ```
 
-## 5. Compile and view the house
+## Compile and view
 
-Run these commands from the repository root. The first checks all nine layers as one house. The second prints the tokens and trees, then writes the merged scene.
+From the repository root, check the nine layers in Git Bash.
 
-```sh
-python -m miniusd --phase sema hanok_usd/examples/reading_house
-python -m miniusd build --input-dir hanok_usd/examples/reading_house --out hanok_usd/examples/reading_house/output
+```bash
+./run.sh --phase sema hanok_usd/examples/reading_house
 ```
 
-Expect `OK ReadingHouse` from the first command, exit status 0 from both, and `hanok_usd/examples/reading_house/output/01_merged.usda` from the build. In that file, find `MainRoof` and its `xformOp:transform`. The compiler computed that matrix from the footprint and eave length you wrote. To move the compiled house, preserve its relative paths to the assets.
+Expected output: `OK ReadingHouse`
 
-To view it in 3D, open [the implementation notebook](../hanok_compiler.ipynb), run its definition cells, and set the last cell to:
+Write the positioned scene to the example folder.
 
-```python
-SOURCE = "hanok_usd/examples/reading_house"
-status = present(SOURCE, model=True)
+```bash
+./run.sh --phase ir hanok_usd/examples/reading_house --emit hanok_usd/examples/reading_house/output/01_merged.usda
 ```
 
-Run the cell. The reading house shows 82 visible meshes. The notebook writes its own merged file under the **repository's** `output/` directory. Rotate the model and toggle the roof in the legend to inspect the study. For separate phase cells, copy a working example's `compile.ipynb` into your new folder, change `example_name` in its setup cell to `"reading_house"`, and run all cells. [Notebook setup](../README.md)
+To see the house in 3D, open the [compiler notebook](../hanok_compiler.ipynb), set `SOURCE` to `"hanok_usd/examples/reading_house"` in the last cell and run all cells.
 
-## 6. Make it your own
+## Adapt the house
 
-| Change | Edit | Check |
-|---|---|---|
-| Widen the house | In `foundation.usd`, move F2 and F3 to the same larger X coordinate. | The floor stays rectangular and the roof expands to match. |
-| Change the roof silhouette | In `roof.usd`, use `roof_hip.usda` or `roof_hip_and_gable.usda`. | Keep `</Root>` and a positive eave length. Choose from the [asset library](../hanok_usd/assets/). |
-| Move the front opening | In `door_window.usd`, change the horizontal offset to 0.5. | Its outer edge is 0.5 + 1.5/2 = 1.25 m from center, inside the wall's 2 m half-width. |
-| Add another bay | Extend the post grid, add its foundations, posts and floor, then redraw the outside wall segments. | Give each room its own matching floor suffix. Use the shared edge for the partition. [Two-bay cottage](../hanok_usd/examples/02_hip_cottage/) |
+| Change | File | Rule to preserve |
+| --- | --- | --- |
+| Widen the house | `foundation.usd` | Keep the floor corners rectangular. |
+| Choose another roof | `roof.usd` | Keep the eave length positive. |
+| Move the window | `door_window.usd` | Keep the opening within the wall bounds. |
+| Add a room | `floor.usd` and `room.usd` | Use matching suffixes for `Floor_Name` and `Room_Name`. |
 
-**When a build fails**, start with the filename, line, column and error code. For `SEM002`, check post IDs and foundation names. For `SEM003` on an opening, compare its size and offset with the wall dimensions. For `SEM005`, resolve the asset path from the file containing the reference and check its target prim. For `IR001`, check the room-to-floor name, furniture clearance and eave length. [Full diagnostic reference](errors.md)
-
+If the compiler returns **2**, follow the filename and position in its diagnostic. [Diagnostic reference](errors.md)

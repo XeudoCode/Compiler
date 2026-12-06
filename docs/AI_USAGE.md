@@ -1,24 +1,53 @@
-# AI use in the Hanok compiler
+# How we used AI to build the compiler
 
-## 1. Tools and scope
+We designed the building rules and compiler flow on paper. We then used OpenAI Codex to implement one stage at a time and checked each stage against its design.
 
-OpenAI Codex assisted with the regular-expression lexer, LL(1) parser, semantic diagnostics, USDA generation, viewer and presentation notebook. It also helped organize the modules and write the examples, checks and documentation.
+## 1. Design and implementation
 
-## 2. A useful contribution
+1. **Agree on the building rules.** At our first meeting we worked out how foundation stones establish a grid, how pillars attach to stones, and how the floors, walls, openings, rooms and roof follow those pillars.
+2. **Draw the data flow.** We drew a flowchart for the whole compiler and one for each phase. Each specified the input, output, data structures and error rules.
+3. **Request one module.** For the lexer, for example, we gave Codex our token table and priority order and asked it to implement `Lexer.tokenize`.
+4. **Connect and check.** Once a module matched its flowchart, we connected it to the driver. We traced source positions, syntax trees, merged layers and 3D placement through the full pipeline.
 
-Codex helped preserve original token spelling alongside the parsed value and source position. The lexer can now display the exact text a presenter points to, and a later phase can report where a bad value was written. Compare the displayed tree for the cottage window with the token rows for its size.
+| Module | What we asked Codex to implement |
+| --- | --- |
+| [00 · Driver](../miniusd/stage_00_pipeline.py) | Phase execution, exit codes and source-position lookup |
+| [01 · Lexer](../miniusd/stage_01_lexer.py) | Regular-expression scanner and token table |
+| [02 · Parser](../miniusd/stage_02_parser.py) | LL(1) parsing rules derived from our FIRST sets |
+| [03 · Semantic analysis](../miniusd/stage_03_sema.py) | Nine-layer merge and building-rule checks |
+| [04 · IR generation](../miniusd/stage_04_ir.py) | Placement matrices, wall panels and roof fitting |
+| [05 · Viewer](../miniusd/stage_05_renderer.py) | Offline 3D preview of the merged scene |
 
-## 3. A mistake and its correction
+## 2. A suggestion we kept
 
-An early IR printer used the location of a temporary output file when formatting asset paths. Moving that text to another directory made the links point to the wrong place. The compiler now formats printed IR relative to the working directory and saved USDA relative to its destination. Rebuilding and reopening a scene from a relocated copy tests that distinction.
+Codex suggested keeping the **original spelling** of each token alongside its **converted value**. For the window width `1.45`, `Token.text` supplies the spelling for the lexer display and `Token.value` supplies a number for the parser.
 
-## 4. Test authorship and checks
+The parser also records the line and column of each property value. When semantic analysis discovers an oversized window after merging the house, the diagnostic still points to the authored value at `door_window.usd:9:31`. [Case 05 source](../hanok_usd/examples/05_bad_window/door_window.usd#L9)
 
-The original project supplied the asset collection and source material. Codex assisted with generating the presentation cases and verification commands. Each error building changes one property of a working building. The checks execute each example notebook, inspect its phase outputs, compare compiler status and diagnostic location, and render the successful buildings. Team members can repeat the checks with **Restart Kernel and Run All Cells** in each example folder.
+## 3. A defect we corrected
 
-The team reported the unchecked inner-wall opening. Codex reproduced it through the public CLI, prepared the saved phase inputs and added regression tests for partition openings, diagnostic paths and Windows runtime selection. Run the tests with `python -m unittest discover -s tests -v`.
+| What we observed | What we changed |
+| --- | --- |
+| An early IR draft made asset links relative to a temporary file. When we followed the handoff in our flowchart and saved the output in another folder, the links broke. | `portable_ir` formats printed links relative to the working directory. `save_merged` writes links relative to the saved scene. |
+| During review, we found that windows on interior partitions skipped validation. Invalid window dimensions could reach IR placement. | We moved `check_openings` so every wall's openings pass semantic checks before placement. |
 
-## 5. Two files for the walkthrough
+## 4. Authorship and verification
 
-- Follow `Lexer.tokenize` from matched spelling to token kind, line and column. [stage_01_lexer.py](../miniusd/stage_01_lexer.py)
-- Follow `Parser.parse_prim_decl` and `finish_prim_decl` through the nested wall and window declarations. [stage_02_parser.py](../miniusd/stage_02_parser.py)
+| Contribution | Work |
+| --- | --- |
+| **Team** | Building rules, paper flowcharts, 26 assets, base nine-layer houses and the review that identified the partition-window bug |
+| **Codex-assisted cases** | Cases 04–06 and 09–12, each derived from a working model by changing one input |
+| **Automated checks** | Compiler exit codes, source locations, diagnostic formatting, partition openings and Bash runtime selection |
+
+Run the regression suite from the repository root.
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+[Regression tests](../tests/test_demo.py) · [Example notebooks](../hanok_usd/examples/README.md)
+
+## 5. Two files for the live walkthrough
+
+- **Lexer.** Follow `Lexer.tokenize` from matched text to a token kind, spelling and source position. [Lexer source](../miniusd/stage_01_lexer.py)
+- **Parser.** Follow `parse_prim_decl` and `finish_prim_decl` as they build the cottage's nested wall and window. [Parser source](../miniusd/stage_02_parser.py)

@@ -1,43 +1,79 @@
 # Compiler diagnostics
 
-A diagnostic is one line on standard error:
+A failed phase writes one diagnostic to standard error. Read the filename, then the one-based line and column. The code in brackets identifies the check that failed.
 
 ```text
-file:line:column: error[CODE]: message
+wall.usd:9:33: error[SEM002]: /Seodang/Walls/Wall_P1_P2: pillar P99 was not found
 ```
 
-Coordinates start at 1. A `build` can complete earlier phases before it detects a bad value. Its token and tree output remains on standard output. A single `--phase` command prints its requested result on success. Exit statuses are 0 for success, 2 for a command or input error and 1 for a runtime failure.
+[Exit codes](#exit-codes) · [Reproduce an error](#reproduce-an-error) · [Find a code](#code-reference)
 
-## Reproduce the three presentation errors
+## Exit codes
 
-Open an error notebook ([04_bad_pillar](../hanok_usd/examples/04_bad_pillar/compile.ipynb), [05_bad_window](../hanok_usd/examples/05_bad_window/compile.ipynb), [06_bad_role](../hanok_usd/examples/06_bad_role/compile.ipynb)) and run all cells. **Semantic analysis** reports compiler status 2 after nine token streams and nine trees. **Intermediate representation** and **3D preview** show that the build stopped. For the same diagnostic and process exit status in a terminal, run `python -m miniusd --phase sema hanok_usd/examples/04_bad_pillar` from the project root and substitute the desired case folder.
+| Status | Meaning | Output from a single phase command |
+| ---: | --- | --- |
+| **0** | Phase completed | The result on standard output |
+| **2** | Input or command error | One diagnostic on standard error |
+| **1** | Runtime or output failure | One `RUN001` diagnostic on standard error |
 
-| Location | Expected diagnostic message | Working value |
-|---|---|---|
-| [wall.usd](../hanok_usd/examples/04_bad_pillar/wall.usd) · 9:33 | `error[SEM002]: /Seodang/Walls/Wall_P1_P2: pillar P99 was not found` | End pillar `P2` |
-| [door_window.usd](../hanok_usd/examples/05_bad_window/door_window.usd) · 9:31 | `error[SEM003]: /Cottage/Walls/Wall_P1_P2/Changho: opening extends beyond the wall bounds` | Size `(1.45, 1.92)` |
-| [room.usd](../hanok_usd/examples/06_bad_role/room.usd) · 10:43 | `error[SEM004]: /Residence/Rooms/Room_Library: unknown room role garage` | Role `"study"` |
+Check the status immediately after the command with `echo $?` in Git Bash or `$LASTEXITCODE` in PowerShell.
 
-Partition openings under `Rooms/InnerWall_…` use the same type and size checks as exterior openings. Declaring `string size = "abc"` reports `SEM001` during semantic analysis; a correctly typed opening wider than its partition reports `SEM003`. In either case the compiler status is 2. Only exterior walls affect enclosure visibility.
+## Reproduce an error
 
-For saved lexer, parser and IR errors, open the [pavilion example notebooks](../README.md#pavilion-phase-examples) or use the [phase test commands](../README.md#ready-to-run-phase-tests).
+### Three semantic checks
+
+Run each command separately from the repository root.
+
+```bash
+./run.sh --phase sema hanok_usd/examples/04_bad_pillar
+./run.sh --phase sema hanok_usd/examples/05_bad_window
+./run.sh --phase sema hanok_usd/examples/06_bad_role
+```
+
+| Case and code | Source position | Repair |
+| --- | --- | --- |
+| **04** · `SEM002` | [wall.usd:9:33](../hanok_usd/examples/04_bad_pillar/wall.usd#L9) | The wall names the missing pillar `P99`. Set its end pillar to `P2`. |
+| **05** · `SEM003` | [door_window.usd:9:31](../hanok_usd/examples/05_bad_window/door_window.usd#L9) | A 12 m window exceeds its wall. Restore `size = (1.45, 1.92)`. |
+| **06** · `SEM004` | [room.usd:10:43](../hanok_usd/examples/06_bad_role/room.usd#L10) | The library requests `garage`. Select the supported role `study`. |
+
+Openings on interior partitions undergo the same type and size checks as openings on exterior walls. Only exterior openings affect whether the interior is hidden.
+
+### Lexer, parser and IR checks
+
+```bash
+# LEX001 · unexpected character at framework.usd:9:28
+./run.sh --phase lex hanok_usd/examples/09_invalid_character
+# LEX002 · empty file at foundation.usd:1:1
+./run.sh --phase lex hanok_usd/examples/12_empty_layer
+# PAR001 · missing equals sign at framework.usd:9:26
+./run.sh --phase parse hanok_usd/examples/10_missing_equals
+# IR001 · negative eave at roof.usd:8:42
+./run.sh --phase ir hanok_usd/examples/11_negative_eave
+```
 
 ## Code reference
 
-| Code | Condition | Example |
-|---|---|---|
-| `CLI001` | Invalid command, phase or output argument | Request `--emit` during lexing. |
-| `SRC001` | Missing, ambiguous or unreadable input, invalid UTF-8, or incorrect input kind | Give a nine-layer directory two files for the same class. |
-| `LEX001` | Invalid token, malformed literal or unrepresentable number | Insert a `%` outside a quoted string. |
-| `LEX002` | The lexer reaches the end without an input token | Pass an empty file. |
-| `PAR001` | Declaration, delimiter, metadata or typed value violates the grammar | Remove the equals sign from a property. |
-| `PAR002` | Nested declarations exceed the runtime recursion limit | Nest prim declarations beyond the available stack depth. |
-| `SEM001` | Invalid prim, property, type, scope or shared root | Declare one property twice in a prim. |
-| `SEM002` | Invalid pillar or foundation relationship | Reference a missing pillar. |
-| `SEM003` | Invalid geometry, dimension, count or intersection | Make an opening wider than its wall. |
-| `SEM004` | Unsupported room role or layout selection | Assign `garage` as a room role. |
-| `SEM005` | Broken asset or composition link, unmatched override, invalid variant or malformed linked layer | Reference a missing roof asset. |
-| `IR001` | Placement cannot satisfy layout requirements | Set a roof eave to a negative value in a copy of a valid building. |
-| `RUN001` | Runtime unavailable, output inaccessible or unexpected internal failure | Give the Bash launcher an unavailable Python executable via `HANOK_PYTHON`. |
+### Command, input and parsing
 
-The CLI includes the source path in the diagnostic. Its separators follow the host operating system. Check the status with `echo $?` in Bash or `$LASTEXITCODE` in PowerShell immediately after the command.
+| Code | Cause | Example trigger |
+| --- | --- | --- |
+| `CLI001` | Invalid command, phase or output option | Supply `--emit` with `--phase lex`. |
+| `SRC001` | Missing, ambiguous or unreadable input, or invalid UTF-8 | Pass a missing file or supply both `floor.usd` and `floor.usda` in one house. |
+| `LEX001` | Unknown character, malformed literal or unrepresentable number | Use `%` as a pillar height. |
+| `LEX002` | End of input before the first token | Pass a zero-byte file. |
+| `PAR001` | Unexpected token, declaration or typed value | Omit the equals sign in a property. |
+| `PAR002` | Declarations exceed the available recursion depth | Nest prim declarations beyond the runtime limit. |
+
+### Semantics, placement and runtime
+
+| Code | Cause | Example trigger |
+| --- | --- | --- |
+| `SEM001` | Invalid prim name, property type, shared root or scope | Declare a property twice, or give an opening a string-valued `size`. |
+| `SEM002` | Invalid pillar or foundation reference | Point a wall to `P99`. |
+| `SEM003` | Invalid geometry, dimensions, count or wall intersection | Make a window wider than its wall. |
+| `SEM004` | Unsupported room role or layout mode | Give the library the role `garage`. |
+| `SEM005` | Unresolved asset, invalid composition link, unmatched override or link cycle | Reference a missing asset file. |
+| `IR001` | Placement cannot satisfy a layout rule | Set a roof eave to `-0.5`. |
+| `RUN001` | Unavailable Python runtime, output failure or internal exception | Set `HANOK_PYTHON` to a missing executable before running `run.sh`. |
+
+[Open the example notebooks](../hanok_usd/examples/README.md) · [Return to the demo commands](../README.md#ready-to-run-phase-tests)
