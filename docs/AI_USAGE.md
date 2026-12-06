@@ -39,10 +39,4 @@ The parser also records the line and column of each property value. When semanti
 | **Codex-assisted cases** | Cases 04–06 and 09–12, each derived from a working model by changing one input |
 | **Automated checks** | Compiler exit codes, source locations, diagnostic formatting, partition openings and Bash runtime selection |
 
-Run the regression suite from the repository root.
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-[Regression tests](../tests/test_demo.py) · [Example notebooks](../hanok_usd/examples/README.md)
+Run the [phase checks](../README.md#ready-to-run-phase-tests) or open the [example notebooks](../hanok_usd/examples/README.md) to inspect the expected outputs.

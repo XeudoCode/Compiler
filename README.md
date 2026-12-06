@@ -90,15 +90,13 @@ Use **Git Bash** in the repository root. In **PowerShell**, replace `./run.sh` w
 To save the residence scene, append `--emit output/residence.usda` to its IR command.
 
 <details>
-<summary><strong>Single-file checks and regression tests</strong></summary>
+<summary><strong>Single-file checks</strong></summary>
 
 ```bash
 # Empty layer → LEX002, exit 2
 ./run.sh --phase ir hanok_usd/examples/12_empty_layer/foundation.usd
 # Invalid character → LEX001, exit 2
 ./run.sh --phase ir hanok_usd/examples/09_invalid_character/framework.usd
-# Automated regression suite
-python -m unittest discover -s tests -v
 ```
 
 </details>
