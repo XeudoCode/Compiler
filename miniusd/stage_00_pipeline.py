@@ -12,6 +12,9 @@ from .shared_project import ASSETS, class_files
 from .stage_03_sema import analyze
 
 
+INVALID_SOURCE_TEXT = "this is not valid."
+
+
 @dataclass
 class Compilation:
     sections: list = field(default_factory=list)
@@ -73,15 +76,20 @@ def compile_phases(source, stop="ir", emit=None, *, assets=ASSETS, cwd=None, on_
         if emit is not None and any(emit.resolve() == path.resolve() for path in source_files):
             return reject("CLI001", "output file is the same as the input file")
 
-        # LEX: source files -> token streams
-        token_streams = []
+        # Check every layer before printing tokens from a partially readable scene.
+        sources = []
         for source_file in source_files:
             try:
-                source_text = source_file.read_text(encoding="utf-8-sig")
+                source_text = source_file.read_text(encoding="utf-8-sig", errors="replace")
             except OSError as error:
                 return reject("SRC001", error.strerror)
-            except UnicodeError as error:
-                return reject("SRC001", error)
+            if not source_text.strip() or "\ufffd" in source_text or "\x00" in source_text:
+                return Compilation(status=2, diagnostic=INVALID_SOURCE_TEXT)
+            sources.append((source_file, source_text))
+
+        # LEX: source files -> token streams
+        token_streams = []
+        for source_file, source_text in sources:
             tokens = Lexer(source_text).tokenize()
             if len(tokens) == 1:
                 line, column = tokens[0].line, tokens[0].column

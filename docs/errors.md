@@ -1,6 +1,6 @@
 # Compiler diagnostics
 
-A failed phase writes one diagnostic to standard error. Read the filename, then the one-based line and column. The code in brackets identifies the check that failed.
+A failed phase writes one line to standard error. Blank input and corrupt text print exactly `this is not valid.` and return status 2. The compiler detects invalid UTF-8 bytes, the Unicode replacement character (`�`) and embedded NUL characters. Other diagnostics give the filename, one-based line and column, and an error code.
 
 ```text
 wall.usd:9:33: error[SEM002]: /Seodang/Walls/Wall_P1_P2: pillar P99 was not found
@@ -41,9 +41,9 @@ Openings on interior partitions undergo the same type and size checks as opening
 ### Lexer, parser and IR checks
 
 ```bash
-# LEX001 · unexpected character at framework.usd:9:28
+# Corrupted characters in a pillar height → this is not valid.
 ./run.sh --phase lex hanok_usd/examples/09_invalid_character
-# LEX002 · empty file at foundation.usd:1:1
+# Empty foundation file → this is not valid.
 ./run.sh --phase lex hanok_usd/examples/12_empty_layer
 # PAR001 · missing equals sign at framework.usd:9:26
 ./run.sh --phase parse hanok_usd/examples/10_missing_equals
@@ -58,9 +58,9 @@ Openings on interior partitions undergo the same type and size checks as opening
 | Code | Cause | Example trigger |
 | --- | --- | --- |
 | `CLI001` | Invalid command, phase or output option | Supply `--emit` with `--phase lex`. |
-| `SRC001` | Missing, ambiguous or unreadable input, or invalid UTF-8 | Pass a missing file or supply both `floor.usd` and `floor.usda` in one house. |
+| `SRC001` | Missing, ambiguous or unreadable input | Pass a missing file or supply both `floor.usd` and `floor.usda` in one house. |
 | `LEX001` | Unknown character, malformed literal or unrepresentable number | Use `%` as a pillar height. |
-| `LEX002` | End of input before the first token | Pass a zero-byte file. |
+| `LEX002` | Nonblank, comment-only input yields no tokens | Pass a file containing only `// comment`. |
 | `PAR001` | Unexpected token, declaration or typed value | Omit the equals sign in a property. |
 | `PAR002` | Declarations exceed the available recursion depth | Nest prim declarations beyond the runtime limit. |
 

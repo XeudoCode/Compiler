@@ -6,7 +6,7 @@ def Xform "Pavilion" {
             references = @../../assets/frame_pine.usda@</Root>
         ) {
             string base_foundation = "F1"
-            float height = %
+            float height = ���
         }
         def Xform "P2" (
             references = @../../assets/frame_pine.usda@</Root>
