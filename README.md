@@ -101,16 +101,4 @@ To save the residence scene, append `--emit output/residence.usda` to its IR com
 
 </details>
 
-## Ten-minute demo
-
-| Time | On screen |
-| --- | --- |
-| 0–1 min | Introduce the language with the [schoolhouse roof](hanok_usd/examples/01_gable_schoolhouse/roof.usda). |
-| 1–2 min | Run the lexer and read one token, including its line and column. |
-| 2–4 min | Run the parser on the cottage window and trace its nesting. |
-| 4–6 min | Open the [diagnostic reference](docs/errors.md) and run cases 04, 05 and 06. |
-| 6–8 min | Run IR on the residence, explain the roof matrix and show the 3D model. |
-| 8–9 min | Run the instructor's input and show the exit code. |
-| 9–10 min | Both presenters explain the code on GitHub and discuss the [AI use record](docs/AI_USAGE.md). |
-
 The local presentation ZIP also includes the Korean notebook guide and line-by-line code guide in the `docs/` folder.
