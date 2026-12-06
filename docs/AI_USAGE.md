@@ -46,8 +46,3 @@ python -m unittest discover -s tests -v
 ```
 
 [Regression tests](../tests/test_demo.py) · [Example notebooks](../hanok_usd/examples/README.md)
-
-## 5. Two files for the live walkthrough
-
-- **Lexer.** Follow `Lexer.tokenize` from matched text to a token kind, spelling and source position. [Lexer source](../miniusd/stage_01_lexer.py)
-- **Parser.** Follow `parse_prim_decl` and `finish_prim_decl` as they build the cottage's nested wall and window. [Parser source](../miniusd/stage_02_parser.py)
